@@ -73,14 +73,12 @@ export default function ContactPage() {
           </div>
 
           <div className="space-y-8">
-            {SITE.email && (
-              <Reveal>
-                <div className="rounded-3xl border border-ink/[0.07] bg-white p-7 shadow-xl">
-                  <h2 className="mb-5 font-display text-2xl font-semibold tracking-tight text-ink">Send an enquiry</h2>
-                  <EnquiryForm />
-                </div>
-              </Reveal>
-            )}
+            <Reveal>
+              <div className="rounded-3xl border border-ink/[0.07] bg-white p-7 shadow-xl">
+                <h2 className="mb-5 font-display text-2xl font-semibold tracking-tight text-ink">Send an enquiry</h2>
+                <EnquiryForm />
+              </div>
+            </Reveal>
             <Reveal delay={0.1}>
               <div className="overflow-hidden rounded-3xl border border-ink/[0.07] shadow-xl">
                 <iframe
