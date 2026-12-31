@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import Portrait from "@/components/Portrait";
+import EnquirySection from "@/components/EnquirySection";
 import Photo from "@/components/Photo";
 import PhotoMosaic from "@/components/PhotoMosaic";
 import { Shloka } from "@/components/MessageBody";
@@ -142,6 +143,8 @@ export default function BalvatikaPage() {
           </div>
         </div>
       </section>
+
+      <EnquirySection title="Balvatika admission enquiry" className="pb-20" />
 
       {/* Coordinator */}
       <section className="bg-maroon-texture py-20">

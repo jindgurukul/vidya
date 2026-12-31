@@ -4,9 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Download, Expand, X } from "lucide-react";
+import PhotoColumns from "@/components/PhotoColumns";
 import { photoLoader } from "@/lib/photoLoader";
 
 const ALL = "all";
+const PAGE = 24;
 const NO_ALBUMS = [];
 const HINDI = /[ऀ-ॿ]/;
 
@@ -93,13 +95,16 @@ export default function GalleryBrowser({ albums = NO_ALBUMS, photos, title }) {
       {active?.note && <p className={`mt-6 text-center text-lg text-rust ${HINDI.test(active.note) ? "font-hindi" : ""}`}>{active.note}</p>}
 
       {/* Masonry */}
-      <div className="mt-8 columns-2 gap-3 sm:gap-4 md:columns-3 xl:columns-4">
-        {shown.map((p, i) => (
+      <div className="mt-8">
+        <PhotoColumns
+          key={album}
+          items={shown}
+          pageSize={PAGE}
+          renderItem={(p, i) => (
           <button
-            key={p.id}
             type="button"
             onClick={() => setOpen(i)}
-            className="group relative mb-3 block w-full overflow-hidden rounded-2xl bg-sand/60 shadow-sm ring-1 ring-ink/[0.06] transition hover:shadow-xl sm:mb-4"
+            className="group relative block w-full overflow-hidden rounded-2xl bg-sand/60 shadow-sm ring-1 ring-ink/[0.06] transition hover:shadow-xl"
           >
             <Image
               src={p.src}
@@ -117,7 +122,8 @@ export default function GalleryBrowser({ albums = NO_ALBUMS, photos, title }) {
             </span>
             <Expand className="absolute right-3 top-3 h-8 w-8 rounded-full bg-white/85 p-2 text-ink opacity-0 shadow transition group-hover:opacity-100" />
           </button>
-        ))}
+          )}
+        />
       </div>
 
       {/* Lightbox */}

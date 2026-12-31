@@ -19,6 +19,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading, { Eyebrow } from "@/components/SectionHeading";
 import NextUp from "@/components/NextUp";
 import SymbolExplorer from "@/components/SymbolExplorer";
+import EnquirySection from "@/components/EnquirySection";
 import EventTicker from "@/components/EventTicker";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import MiniMonth from "@/components/MiniMonth";
@@ -407,8 +408,8 @@ export default function Home() {
               <Link href="/fees" className="rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition hover:bg-saffron">
                 Fee structure
               </Link>
-              <Link href="/contact" className="rounded-full border border-ink/15 bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:border-saffron">
-                Contact us
+              <Link href="/admissions" className="rounded-full border border-ink/15 bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:border-saffron">
+                Admission enquiry
               </Link>
             </div>
           </Reveal>
@@ -647,6 +648,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <EnquirySection className="pb-24" />
 
       {/* CTA */}
       <section className="px-4 pb-24 sm:px-6">

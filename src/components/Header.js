@@ -17,13 +17,13 @@ function isActive(pathname, item) {
 
 function DesktopItem({ item, active }) {
   const [open, setOpen] = useState(false);
-  const cls = `relative flex h-full items-center gap-1 px-3.5 text-[14px] font-semibold transition ${
+  const cls = `relative flex h-full items-center gap-1 px-2.5 text-[14px] font-semibold transition ${
     active ? "text-maroon" : "text-ink/70 hover:text-maroon"
   }`;
   const pill = active && (
     <motion.span
       layoutId="nav-pill"
-      className="absolute inset-x-3.5 bottom-0 h-[3px] rounded-t-full bg-saffron"
+      className="absolute inset-x-2.5 bottom-0 h-[3px] rounded-t-full bg-saffron"
       transition={{ type: "spring", damping: 26, stiffness: 300 }}
     />
   );

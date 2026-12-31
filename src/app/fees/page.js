@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { ArrowUpRight, Bus, IndianRupee, Phone } from "lucide-react";
+import { Bus } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
+import EnquirySection from "@/components/EnquirySection";
 import { FEES, FEE_BANDS, FEE_NOTE, FEE_SESSION, inr } from "@/lib/fees";
 import { photo } from "@/lib/gallery";
 import { SITE } from "@/lib/site";
@@ -102,23 +102,10 @@ export default function FeesPage() {
               <span className="text-rust">Note:</span> {FEE_NOTE}
             </p>
           </Reveal>
-
-          <Reveal className="mt-12 flex flex-col items-center justify-between gap-6 rounded-[2rem] bg-[#eef2e6] p-8 text-center sm:flex-row sm:text-left">
-            <div className="flex items-center gap-4">
-              <span className="hidden h-14 w-14 shrink-0 place-items-center rounded-2xl bg-leaf text-white sm:grid">
-                <IndianRupee className="h-6 w-6" />
-              </span>
-              <div>
-                <p className="font-display text-xl font-semibold text-ink">Questions about admission or fees?</p>
-                <p className="text-ink/60">The Vidyapeeth office will be happy to help.</p>
-              </div>
-            </div>
-            <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-6 py-3 font-bold text-white transition hover:bg-saffron">
-              <Phone className="h-4 w-4" /> Contact us <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Reveal>
         </div>
       </section>
+
+      <EnquirySection title="Questions about admission or fees?" className="pb-24" />
     </>
   );
 }
