@@ -73,6 +73,7 @@ export const NAV = [
       { href: "/fees", label: "Fee Structure", hint: "Session 2027–28" },
     ],
   },
+  { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ];

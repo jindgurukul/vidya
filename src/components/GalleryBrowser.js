@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Expand, X } from "lucide-react";
 import { ALBUMS, PHOTOS } from "@/lib/gallery";
+import { photoLoader } from "@/lib/photoLoader";
 
 const ALL = "all";
 
@@ -16,13 +17,15 @@ const MIXED = (() => {
   return out;
 })();
 
-export default function GalleryBrowser() {
+// Shows the site's own photos with album tabs, or just `photos` (an API album named `title`).
+export default function GalleryBrowser({ photos, title }) {
   const [album, setAlbum] = useState(ALL);
   const [open, setOpen] = useState(null); // index into `shown`
   const top = useRef(null);
 
   // Albums are linked as /gallery#<slug> from the rest of the site.
   useEffect(() => {
+    if (photos) return;
     const sync = () => {
       const slug = window.location.hash.slice(1);
       const known = ALBUMS.some((a) => a.slug === slug);
@@ -32,9 +35,9 @@ export default function GalleryBrowser() {
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, []);
+  }, [photos]);
 
-  const shown = useMemo(() => (album === ALL ? MIXED : PHOTOS.filter((p) => p.album === album)), [album]);
+  const shown = useMemo(() => photos ?? (album === ALL ? MIXED : PHOTOS.filter((p) => p.album === album)), [album, photos]);
   const counts = useMemo(() => Object.fromEntries(ALBUMS.map((a) => [a.slug, PHOTOS.filter((p) => p.album === a.slug).length])), []);
 
   const pick = (slug) => {
@@ -67,7 +70,7 @@ export default function GalleryBrowser() {
     <>
       {/* Album tabs */}
       <div ref={top} className="scroll-mt-28" />
-      <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
+      {!photos && <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
         {[{ slug: ALL, label: "All photos", labelHi: "सभी" }, ...ALBUMS].map((a) => {
           const active = album === a.slug;
           return (
@@ -86,7 +89,7 @@ export default function GalleryBrowser() {
             </button>
           );
         })}
-      </div>
+      </div>}
 
       {album !== ALL && <p className="font-hindi mt-6 text-center text-lg text-rust">{albumOf(album).labelHi}</p>}
 
@@ -105,7 +108,8 @@ export default function GalleryBrowser() {
               width={p.w}
               height={p.h}
               sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
-              placeholder="blur"
+              loader={p.sizes && photoLoader(p.sizes)}
+              placeholder={p.blur ? "blur" : "empty"}
               blurDataURL={p.blur}
               className="h-auto w-full transition duration-700 group-hover:scale-[1.04]"
             />
@@ -133,8 +137,13 @@ export default function GalleryBrowser() {
           >
             <div className="flex items-center justify-between gap-4 px-4 py-3 text-white sm:px-6">
               <p className="text-sm text-white/60">
-                <span className="font-bold text-white">{open + 1}</span> / {shown.length} · {albumOf(current.album).label}
+                <span className="font-bold text-white">{open + 1}</span> / {shown.length} · {title ?? albumOf(current.album).label}
               </p>
+              {current.download && (
+                <a href={current.download} onClick={(e) => e.stopPropagation()} className="ml-auto grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-white/20" aria-label="Download photo">
+                  <Download className="h-5 w-5" />
+                </a>
+              )}
               <button type="button" onClick={() => setOpen(null)} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-white/20" aria-label="Close">
                 <X className="h-5 w-5" />
               </button>
@@ -142,7 +151,7 @@ export default function GalleryBrowser() {
 
             <div className="relative flex-1" onClick={(e) => e.stopPropagation()}>
               <motion.div key={current.id} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.25 }} className="absolute inset-2 sm:inset-6">
-                <Image src={current.src} alt={current.alt} fill sizes="100vw" placeholder="blur" blurDataURL={current.blur} className="object-contain" />
+                <Image src={current.src} alt={current.alt} fill sizes="100vw" loader={current.sizes && photoLoader(current.sizes)} placeholder={current.blur ? "blur" : "empty"} blurDataURL={current.blur} className="object-contain" />
               </motion.div>
               {shown.length > 1 && (
                 <>

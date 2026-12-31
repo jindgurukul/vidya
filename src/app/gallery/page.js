@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
@@ -5,6 +6,7 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import Photo from "@/components/Photo";
 import GalleryBrowser from "@/components/GalleryBrowser";
+import LatestAlbums from "@/components/school/LatestAlbums";
 import { ALBUMS, PHOTOS, photo, photosIn } from "@/lib/gallery";
 
 export const metadata = {
@@ -34,6 +36,10 @@ export default function GalleryPage() {
         subtitle={`${PHOTOS.length} moments from the Vidyapeeth — our campus, classrooms, celebrations, sanskar and sport.`}
         image={photo("annual-07")}
       />
+
+      <Suspense fallback={null}>
+        <LatestAlbums />
+      </Suspense>
 
       {/* Albums */}
       <section className="bg-texture py-20">
