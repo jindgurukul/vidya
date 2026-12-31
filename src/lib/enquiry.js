@@ -1,7 +1,7 @@
 // Website enquiries go to the shared school API and are managed in the
 // jindgurukul admin panel. DEPARTMENT must match the key used there.
 const API_URL = (process.env.NEXT_PUBLIC_BASE_API_URL || "https://api.jindgurukul.in/v1").replace(/\/+$/, "");
-const DEPARTMENT = "jind-vidyapeeth";
+const DEPARTMENT = "jindvidyapeeth";
 
 export const ENQUIRY_TYPES = [
   { value: "admission", label: "Admission" },
