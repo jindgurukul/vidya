@@ -34,11 +34,32 @@ export async function getEvent(slug) {
 }
 
 export async function getAlbums() {
-  return (await apiGet("gallery/index", { platform: "website", limit: "100" })) ?? [];
+  return (await apiGet("gallery/index", { platform: "website", limit: "100", sort_by: "sort_order", sort_dir: "asc" })) ?? [];
 }
 
 export async function getAlbum(slug) {
   return apiGet("gallery/index", { platform: "website", slug, images_limit: "500" });
+}
+
+// Every album together with its photos, in the order set in the admin panel
+export async function getAlbumsWithPhotos() {
+  const albums = await getAlbums();
+  const full = await Promise.all(albums.map((a) => getAlbum(a.slug)));
+  return full.filter((a) => a !== null);
+}
+
+// Photos in the shape the site's photo components use
+export function toPhotos(album) {
+  return (album.images?.data ?? []).filter((p) => p.sizes.length > 0).map((p) => ({
+    id: p.public_id,
+    src: p.display_url,
+    w: p.width,
+    h: p.height,
+    alt: p.alt_text || p.caption || album.title,
+    blur: p.placeholder,
+    sizes: p.sizes,
+    download: p.can_download ? p.download_url : "",
+  }));
 }
 
 /* ---------- Formatting ---------- */

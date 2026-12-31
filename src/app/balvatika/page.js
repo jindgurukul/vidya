@@ -111,7 +111,7 @@ export default function BalvatikaPage() {
               subtitle="Hoops and races, morning drill, and attentive little faces in class — learning here begins with play."
             />
             <Link
-              href="/gallery#balvatika"
+              href="/gallery#vidyapeeth-balvatika"
               className="inline-flex shrink-0 items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-ink hover:text-white"
             >
               All {photosIn("balvatika").length} Balvatika photos <ArrowRight className="h-4 w-4" />

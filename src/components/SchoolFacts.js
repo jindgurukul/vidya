@@ -80,7 +80,7 @@ export function FacilityGrid() {
           const p = photo(f.photo);
           return (
             <Reveal key={f.en} delay={i * 0.07}>
-              <Link href={`/gallery#${p.album}`} className="group relative block aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-sm ring-1 ring-ink/[0.06] transition hover:shadow-2xl">
+              <Link href={`/gallery#vidyapeeth-${p.album}`} className="group relative block aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-sm ring-1 ring-ink/[0.06] transition hover:shadow-2xl">
                 <Photo photo={p} alt={f.en} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="transition duration-700 group-hover:scale-105" />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
                 <span className="absolute inset-x-0 bottom-0 p-5">

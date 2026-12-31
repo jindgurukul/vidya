@@ -4,21 +4,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Download, Expand, X } from "lucide-react";
-import { ALBUMS, PHOTOS } from "@/lib/gallery";
 import { photoLoader } from "@/lib/photoLoader";
 
 const ALL = "all";
+const NO_ALBUMS = [];
+const HINDI = /[ऀ-ॿ]/;
 
 // "All photos" deals albums round-robin so the grid opens with variety rather than one album's burst shots.
-const MIXED = (() => {
-  const queues = ALBUMS.map((a) => PHOTOS.filter((p) => p.album === a.slug));
-  const out = [];
-  while (queues.some((q) => q.length)) for (const q of queues) if (q.length) out.push(q.shift());
-  return out;
-})();
+function mix(albums) {
+  const longest = Math.max(0, ...albums.map((a) => a.photos.length));
+  return Array.from({ length: longest }, (_, i) => albums.map((a) => a.photos[i]).filter(Boolean)).flat();
+}
 
-// Shows the site's own photos with album tabs, or just `photos` (an API album named `title`).
-export default function GalleryBrowser({ photos, title }) {
+// Shows every album's photos with album tabs, or just `photos` (one album named `title`).
+// albums: [{ slug, label, note, photos }]
+export default function GalleryBrowser({ albums = NO_ALBUMS, photos, title }) {
   const [album, setAlbum] = useState(ALL);
   const [open, setOpen] = useState(null); // index into `shown`
   const top = useRef(null);
@@ -28,17 +28,16 @@ export default function GalleryBrowser({ photos, title }) {
     if (photos) return;
     const sync = () => {
       const slug = window.location.hash.slice(1);
-      const known = ALBUMS.some((a) => a.slug === slug);
+      const known = albums.some((a) => a.slug === slug);
       setAlbum(known ? slug : ALL);
       if (known) top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, [photos]);
+  }, [albums, photos]);
 
-  const shown = useMemo(() => photos ?? (album === ALL ? MIXED : PHOTOS.filter((p) => p.album === album)), [album, photos]);
-  const counts = useMemo(() => Object.fromEntries(ALBUMS.map((a) => [a.slug, PHOTOS.filter((p) => p.album === a.slug).length])), []);
+  const shown = useMemo(() => photos ?? (album === ALL ? mix(albums) : albums.find((a) => a.slug === album).photos), [album, albums, photos]);
 
   const pick = (slug) => {
     setAlbum(slug);
@@ -64,34 +63,34 @@ export default function GalleryBrowser({ photos, title }) {
   }, [open, step]);
 
   const current = open === null ? null : shown[open];
-  const albumOf = (slug) => ALBUMS.find((a) => a.slug === slug);
+  const active = albums.find((a) => a.slug === album);
 
   return (
     <>
       {/* Album tabs */}
       <div ref={top} className="scroll-mt-28" />
       {!photos && <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
-        {[{ slug: ALL, label: "All photos", labelHi: "सभी" }, ...ALBUMS].map((a) => {
-          const active = album === a.slug;
+        {[{ slug: ALL, label: "All photos" }, ...albums].map((a) => {
+          const selected = album === a.slug;
           return (
             <button
               key={a.slug}
               type="button"
               onClick={() => pick(a.slug)}
               className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition ${
-                active ? "bg-ink text-white shadow-lg" : "border border-ink/10 bg-white text-ink/70 hover:border-saffron/50 hover:text-ink"
+                selected ? "bg-ink text-white shadow-lg" : "border border-ink/10 bg-white text-ink/70 hover:border-saffron/50 hover:text-ink"
               }`}
             >
               {a.label}
-              <span className={`rounded-full px-2 py-0.5 text-[11px] ${active ? "bg-saffron text-white" : "bg-ink/[0.06] text-ink/50"}`}>
-                {a.slug === ALL ? PHOTOS.length : counts[a.slug]}
+              <span className={`rounded-full px-2 py-0.5 text-[11px] ${selected ? "bg-saffron text-white" : "bg-ink/[0.06] text-ink/50"}`}>
+                {a.slug === ALL ? albums.reduce((n, x) => n + x.photos.length, 0) : a.photos.length}
               </span>
             </button>
           );
         })}
       </div>}
 
-      {album !== ALL && <p className="font-hindi mt-6 text-center text-lg text-rust">{albumOf(album).labelHi}</p>}
+      {active?.note && <p className={`mt-6 text-center text-lg text-rust ${HINDI.test(active.note) ? "font-hindi" : ""}`}>{active.note}</p>}
 
       {/* Masonry */}
       <div className="mt-8 columns-2 gap-3 sm:gap-4 md:columns-3 xl:columns-4">
@@ -137,7 +136,7 @@ export default function GalleryBrowser({ photos, title }) {
           >
             <div className="flex items-center justify-between gap-4 px-4 py-3 text-white sm:px-6">
               <p className="text-sm text-white/60">
-                <span className="font-bold text-white">{open + 1}</span> / {shown.length} · {title ?? albumOf(current.album).label}
+                <span className="font-bold text-white">{open + 1}</span> / {shown.length} · {title ?? albums.find((a) => a.photos.includes(current)).label}
               </p>
               {current.download && (
                 <a href={current.download} onClick={(e) => e.stopPropagation()} className="ml-auto grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-white/20" aria-label="Download photo">

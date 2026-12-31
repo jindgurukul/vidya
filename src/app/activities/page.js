@@ -73,7 +73,7 @@ export default function ActivitiesPage() {
               return (
                 <Reveal key={st.album} delay={(i % 2) * 0.1}>
                   <Link
-                    href={`/gallery#${st.album}`}
+                    href={`/gallery#vidyapeeth-${st.album}`}
                     className="group grid h-full grid-cols-3 grid-rows-[11rem_7rem] gap-2 overflow-hidden rounded-[2rem] border border-ink/[0.07] bg-white p-2 shadow-sm transition hover:-translate-y-1 hover:shadow-2xl sm:grid-rows-[14rem_8rem]"
                   >
                     <div className="relative col-span-3 overflow-hidden rounded-[1.5rem]">

@@ -10,7 +10,7 @@ export default function PhotoMosaic({ photos, captions = true }) {
     <div className="grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:gap-4 md:grid-cols-4">
       {photos.map((p, i) => (
         <Reveal key={p.id} delay={(i % 4) * 0.06} className={i === 0 ? "col-span-2 row-span-2" : ""}>
-          <Link href={`/gallery#${p.album}`} className="group relative block h-full overflow-hidden rounded-3xl bg-sand/60 shadow-sm ring-1 ring-ink/[0.06]">
+          <Link href={`/gallery#vidyapeeth-${p.album}`} className="group relative block h-full overflow-hidden rounded-3xl bg-sand/60 shadow-sm ring-1 ring-ink/[0.06]">
             <Photo
               photo={p}
               sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}

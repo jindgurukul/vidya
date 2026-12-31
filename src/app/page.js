@@ -27,7 +27,7 @@ import Portrait from "@/components/Portrait";
 import DownloadCalendarButton from "@/components/DownloadCalendarButton";
 import { CATEGORIES, EVENTS, MONTHS, STATS, SUMMER_CAMPS, SESSION, eventsByCategory, eventsForMonth, formatLongDate } from "@/lib/calendar";
 import { ABOUT, MESSAGES, MILESTONES, TEACHERS_LINE, VISION } from "@/lib/content";
-import { ALBUMS, PHOTOS, photo } from "@/lib/gallery";
+import { ALBUMS, photo } from "@/lib/gallery";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import Photo from "@/components/Photo";
 import PhotoMosaic from "@/components/PhotoMosaic";
@@ -429,7 +429,7 @@ export default function Home() {
               href="/gallery"
               className="inline-flex shrink-0 items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-ink hover:text-white"
             >
-              All {PHOTOS.length} photos <ArrowUpRight className="h-4 w-4" />
+              View all photos <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
           <div className="mt-12">
@@ -439,7 +439,7 @@ export default function Home() {
             {ALBUMS.map((a) => (
               <Link
                 key={a.slug}
-                href={`/gallery#${a.slug}`}
+                href={`/gallery#vidyapeeth-${a.slug}`}
                 className="rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-semibold text-ink/70 transition hover:border-saffron/50 hover:text-maroon"
               >
                 {a.label}

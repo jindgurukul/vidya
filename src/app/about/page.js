@@ -123,7 +123,7 @@ export default function AboutPage() {
               subtitle="Open grounds and green lawns, bright classrooms, a science laboratory and walls that carry the stories of our heritage."
             />
             <Link
-              href="/gallery#campus"
+              href="/gallery#vidyapeeth-campus"
               className="inline-flex shrink-0 items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-ink hover:text-white"
             >
               Campus album <ArrowRight className="h-4 w-4" />
